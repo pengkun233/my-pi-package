@@ -130,7 +130,7 @@ export default function memoryExtension(pi: ExtensionAPI) {
 		name: "memory",
 		label: "Memory",
 		description:
-			"Search, read, or maintain durable cross-session memory. The injected MEMORY.md files are indexes; use search/read for topic details. Use upsert proactively only for verified, durable, reusable knowledge. Use project scope for repository-specific knowledge and global scope only for stable user preferences across projects. Upsert replaces the complete topic, so read it first when updating. Never store credentials, secrets, transient task state, or guesses. Output is capped at 50KB.",
+			"Search, read, or maintain durable cross-session memory. The injected MEMORY.md files are indexes; use search/read for topic details. Use upsert proactively only for verified, durable, reusable knowledge. Use project scope for repository-specific knowledge and global scope only for stable cross-project preferences and tooling setup. Upsert replaces the complete topic, so read it first when updating. Never store credentials, secrets, transient task state, or guesses. Output is capped at 50KB.",
 		promptSnippet: "Search, read, and maintain durable cross-session memory with progressive disclosure",
 		parameters: Type.Object({
 			action: StringEnum(["status", "search", "read", "upsert", "forget", "reindex"] as const),

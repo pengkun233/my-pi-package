@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 # 整理项目记忆与开发经验
 
-整理当前项目的 project memory 和 `ai_docs/engineering.md`（如存在）
+整理当前项目的 project memory（含 `inbox` topic）和 `ai_docs/engineering.md`（如存在）。多库工作区统一维护 memory 时，范围包括各子库的 `ai_docs/engineering.md`。
+
+用户参数含 `global` 时，同样整理 global memory；global 只保存跨项目稳定的偏好和全局工具配置。
 
 `AGENTS.md` 与 `CLAUDE.md` 由人类维护。保持这些文件原样；发现错误、过期内容或缺失规则时，只在最终报告中提出建议。
 
@@ -18,7 +20,9 @@ disable-model-invocation: true
 
 ## 整理
 
-Memory 只保存经验证、长期有效、可跨会话复用且不容易直接从仓库查到的知识。
+Memory 只保存经验证、长期有效、可跨会话复用的结论和阅读入口，不复制仓库文档正文。项目对 memory 另有规定时以项目为准。
+
+`inbox` 中的条目逐条归入对应 topic、写入 `engineering.md` 或删除，处理完后删除 inbox。
 
 合并两处语义重复的内容，保全独有信息，按适用范围选择保留位置。冲突以核实证据为准，不预设哪一方更权威；删除已失效、被取代、仅描述临时任务或没有独有价值的内容。证据不足的内容保持原状并归入待查。
 

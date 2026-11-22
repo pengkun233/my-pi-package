@@ -14,7 +14,7 @@ disable-model-invocation: true
 
 ## 探索
 
-检查目标目录及已有的 `AGENTS.md`、`CLAUDE.md`、`README.md`、`ai_docs/`、`docs/agents/`、`CONTEXT.md`、`CONTEXT-MAP.md` 和 `docs/adr/`。从已有项目文件推断项目名称、介绍、安装方式和使用方式；没有证据时保留简短占位内容，不虚构信息。
+检查目标目录及已有的 `AGENTS.md`、`CLAUDE.md`、`README.md`、`ai_docs/`、`docs/agents/`、`GLOSSARY.md`、`GLOSSARY-MAP.md`、`CONTEXT.md`、`CONTEXT-MAP.md` 和 `docs/adr/`。从已有项目文件推断项目名称、介绍、安装方式和使用方式；没有证据时保留简短占位内容，不虚构信息。
 
 探索完成标准：已知道目标路径、现有文档以及每个目标文件将被创建还是合并。
 
@@ -24,7 +24,7 @@ disable-model-invocation: true
 
 已有文件保留无关内容，把新内容合并到对应章节。若已有 `CLAUDE.md` 包含仍适用的项目规则，先将它们纳入 `AGENTS.md` 草案，再以软链接统一入口。
 
-`AGENTS.md` 保持精简，只包含：
+`AGENTS.md` 保持精简，除后续 setup 写入的 `## Agent skills` 外只包含：
 
 ```markdown
 # Agent Instructions
@@ -47,7 +47,7 @@ disable-model-invocation: true
 
 1. 创建目标目录并在其中运行 `git init`。
 2. 创建或合并 `AGENTS.md`。
-3. 创建 `CLAUDE.md -> AGENTS.md` 软链接（如果有）。
+3. 创建 `CLAUDE.md -> AGENTS.md` 软链接；已有普通 `CLAUDE.md` 时，先按上文合并内容再替换。
 4. 创建或合并 `README.md`。新项目至少包含项目名称、简介、安装和使用章节；已有项目尽量写入可由仓库验证的真实信息。
 5. 创建 `ai_docs/reference.md`：
 
