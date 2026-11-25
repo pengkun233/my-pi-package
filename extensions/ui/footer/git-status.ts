@@ -34,7 +34,8 @@ export class GitStatusCache {
     }
     this.pending = true;
     this.invalidatedWhilePending = false;
-    this.run("git", ["status", "--porcelain=v1", "--branch"], { cwd: this.cwd, timeout: 500 }, (error, stdout) => {
+    // Background polling must not take .git/index.lock and race with the user's git commands.
+    this.run("git", ["--no-optional-locks", "status", "--porcelain=v1", "--branch"], { cwd: this.cwd, timeout: 500 }, (error, stdout) => {
       this.pending = false;
       if (this.disposed) return;
       if (error) {
